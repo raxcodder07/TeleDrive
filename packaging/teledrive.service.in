@@ -1,0 +1,15 @@
+[Unit]
+Description=TeleDrive Telegram FUSE3 Virtual Filesystem (@PROFILE@)
+After=graphical-session.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=@EXEC_START@
+ExecStop=@FUSERMOUNT@ -u @MOUNTPOINT@
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

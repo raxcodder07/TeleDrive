@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets, credentials & Telegram sessions (NEVER commit)
+credentials.env
+*.env
+.env.*
+*.session
+*.session-journal
+vault.enc
+vault.key
+vault.lock
+*.backup.tdln
+*.backup.tdln.enc
+
+# Local databases, logs, staging & cache
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite.bak
+*.db
+*.log
+*.log.*
+*.part
+cache/
+staging/
+logs/
+manifest*.json
+config.json
+config.json.bak
+
+# Bundled/downloaded external binaries (tdln is AGPL-3.0, never commit!)
+bin/tdln
+tdln
+tdln_*.tar.gz
+tdln_*.zip
+tdln_checksums.txt
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

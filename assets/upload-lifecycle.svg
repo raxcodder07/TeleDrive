@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 220" width="980" height="220" role="img" aria-label="TeleDrive Upload Lifecycle">
+  <rect width="980" height="220" rx="16" fill="#0F172A"/>
+  <text x="490" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Crash-Safe Upload Lifecycle</text>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, system-ui, sans-serif" text-anchor="middle">
+    <rect x="28" y="72" width="136" height="84" rx="10" fill="#1E293B" stroke="#38BDF8"/>
+    <text x="96" y="106" font-size="13" font-weight="700" fill="#F8FAFC">1. Drag &amp; Drop</text>
+    <text x="96" y="128" font-size="11" fill="#94A3B8">Original untouched</text>
+    <line x1="164" y1="114" x2="188" y2="114" stroke="#38BDF8" stroke-width="2" marker-end="url(#a2)"/>
+
+    <rect x="192" y="72" width="136" height="84" rx="10" fill="#1E293B" stroke="#38BDF8"/>
+    <text x="260" y="106" font-size="13" font-weight="700" fill="#F8FAFC">2. Staging .part</text>
+    <text x="260" y="128" font-size="11" fill="#94A3B8">Streamed to XDG state</text>
+    <line x1="328" y1="114" x2="352" y2="114" stroke="#38BDF8" stroke-width="2" marker-end="url(#a2)"/>
+
+    <rect x="356" y="72" width="136" height="84" rx="10" fill="#1E3A5F" stroke="#2AABEE"/>
+    <text x="424" y="106" font-size="13" font-weight="700" fill="#FFFFFF">3. WAL Queue</text>
+    <text x="424" y="128" font-size="11" fill="#BAE6FD">SHA-256 + marker</text>
+    <line x1="492" y1="114" x2="516" y2="114" stroke="#38BDF8" stroke-width="2" marker-end="url(#a2)"/>
+
+    <rect x="520" y="72" width="136" height="84" rx="10" fill="#312E81" stroke="#A78BFA"/>
+    <text x="588" y="106" font-size="13" font-weight="700" fill="#EDE9FE">4. Marker Check</text>
+    <text x="588" y="128" font-size="11" fill="#C4B5FD">Prevents duplicates</text>
+    <line x1="656" y1="114" x2="680" y2="114" stroke="#38BDF8" stroke-width="2" marker-end="url(#a2)"/>
+
+    <rect x="684" y="72" width="128" height="84" rx="10" fill="#0C4A6E" stroke="#38BDF8"/>
+    <text x="748" y="106" font-size="13" font-weight="700" fill="#E0F2FE">5. Telegram</text>
+    <text x="748" y="128" font-size="11" fill="#BAE6FD">Topic upload via tdln</text>
+    <line x1="812" y1="114" x2="836" y2="114" stroke="#38BDF8" stroke-width="2" marker-end="url(#a2)"/>
+
+    <rect x="840" y="72" width="116" height="84" rx="10" fill="#064E3B" stroke="#4ADE80"/>
+    <text x="898" y="106" font-size="13" font-weight="700" fill="#D1FAE5">6. Cache</text>
+    <text x="898" y="128" font-size="11" fill="#A7F3D0">Hardlink &amp; clean</text>
+  </g>
+  <text x="490" y="192" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#94A3B8">If power or network fails after upload starts, recovery checks Telegram for [teledrive:&lt;job&gt; | sha256:&lt;prefix&gt;] before retrying.</text>
+</svg>

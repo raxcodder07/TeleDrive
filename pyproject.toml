@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teledrive"
+version = "0.1.0"
+description = "Lightweight FUSE3 virtual filesystem turning a private Telegram forum supergroup into a Linux cloud drive"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "TeleDrive Contributors" }]
+keywords = ["telegram", "fuse", "fuse3", "cloud-storage", "linux", "gnome-files", "filesystem"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Filesystems",
+]
+dependencies = [
+    "mfusepy==3.2.0",
+]
+
+[project.urls]
+Documentation = "https://github.com/raxcodder07/TeleDrive/tree/main/docs"
+Issues = "https://github.com/raxcodder07/TeleDrive/issues"
+
+[project.scripts]
+teledrive = "teledrive.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["teledrive*"]
