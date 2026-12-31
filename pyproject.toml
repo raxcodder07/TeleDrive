@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "teledrive"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lightweight FUSE3 virtual filesystem turning a private Telegram forum supergroup into a Linux cloud drive"
 readme = "README.md"
 license = "MIT"

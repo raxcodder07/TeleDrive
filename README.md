@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-0ea5e9?style=flat-square" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.1.1-0ea5e9?style=flat-square" alt="Version 0.1.1">
   <img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/badge/python-3.11%2B-3b82f6?style=flat-square" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/platform-Ubuntu%20AMD64-e95420?style=flat-square" alt="Ubuntu AMD64">

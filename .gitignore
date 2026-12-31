@@ -32,9 +32,9 @@ vault.lock
 *.log
 *.log.*
 *.part
-cache/
-staging/
-logs/
+/cache/
+/staging/
+/logs/
 manifest*.json
 config.json
 config.json.bak

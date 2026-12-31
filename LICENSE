@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Note on External Dependencies:
-TeleDrive invokes `tdln` (https://github.com/beautifulrem/tdl-next, AGPL-3.0-only)
-as a separate, externally installed command-line program via subprocess.
-No `tdln` source code or binary is included in or redistributed by this project.
