@@ -437,6 +437,26 @@ class TelegramTdlnBackend(StorageBackend):
 
         candidates = [p for p in staging_dir.rglob("*") if p.is_file() and not p.name.endswith(".part")]
         if not candidates:
+            skipped_deleted = 0
+            deleted_ids: List[str] = []
+            if isinstance(payload, dict):
+                skipped_deleted = int(payload.get("skipped_deleted") or 0)
+                raw_deleted = payload.get("deleted_ids")
+                if isinstance(raw_deleted, list):
+                    deleted_ids = [str(x) for x in raw_deleted]
+            if skipped_deleted > 0 or deleted_ids:
+                shutil.rmtree(staging_dir, ignore_errors=True)
+                self.catalog.update_fields(rec.id, remote_available=False)
+                self.catalog.log_event(
+                    "download",
+                    "remote_deleted",
+                    rec.id,
+                    f"message_id={rec.remote_message_id} deleted_ids={deleted_ids}",
+                )
+                raise StorageError(
+                    f"File '{rec.filename}' (message_id={rec.remote_message_id}) was deleted on Telegram.",
+                    code="remote_deleted",
+                )
             raise StorageError(f"tdln succeeded but produced no file in {staging_dir}", code="missing_output")
         dl_file = max(candidates, key=lambda p: p.stat().st_mtime)
         actual_sha = sha256_file(dl_file)
